@@ -1,0 +1,148 @@
+<div class="account-layout-wrapper">
+  <!-- Sticky Header -->
+  <header class="navbar sticky-top bg-primary flex-md-nowrap p-0 shadow">
+    <router-link class="navbar-brand col-md-3 col-lg-2 me-0 px-3 text-white" to="/">
+      <span class="fw-bold">SocialFeed</span>
+    </router-link>
+
+    <ul class="navbar-nav flex-row ms-auto align-items-center">
+      <!-- Home Link -->
+      <li class="nav-item text-nowrap">
+        <router-link class="nav-link px-3 text-light" to="/">
+          <i class="fa-solid fa-home me-1"></i>
+          Home
+        </router-link>
+      </li>
+
+      <!-- Avatar Dropdown -->
+      <li class="nav-item dropdown position-relative ms-2">
+        <button
+          class="btn btn-link p-0 border-0 bg-transparent dropdown-toggle"
+          type="button"
+          id="navbarAvatarDropdown"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+          style="box-shadow: none"
+        >
+          <img
+            :src="avatarUrl"
+            alt="Avatar"
+            width="40"
+            height="40"
+            class="rounded-circle"
+            style="object-fit: cover; background: #fff"
+          />
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarAvatarDropdown">
+          <li class="px-3 py-2 border-bottom">
+            <div class="small text-muted">Signed in as</div>
+            <div class="fw-bold">{{ authStore.user?.email || 'User' }}</div>
+          </li>
+          <li>
+            <router-link class="dropdown-item" to="/account">
+              <i class="fa-solid fa-gauge me-2"></i>Dashboard
+            </router-link>
+          </li>
+          <li>
+            <router-link class="dropdown-item" to="/account/posts">
+              <i class="fa-solid fa-newspaper me-2"></i>Posts
+            </router-link>
+          </li>
+          <li>
+            <router-link class="dropdown-item" to="/account/settings">
+              <i class="fa-solid fa-gear me-2"></i>Settings
+            </router-link>
+          </li>
+          <li><hr class="dropdown-divider" /></li>
+          <li>
+            <button class="dropdown-item text-danger" @click="handleLogout">
+              <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
+            </button>
+          </li>
+        </ul>
+      </li>
+
+      <!-- Theme Toggle -->
+      <li class="nav-item text-nowrap d-flex align-items-center ms-3">
+        <button
+          type="button"
+          class="btn btn-sm bg-transparent border-0 text-light"
+          @click="toggleTheme"
+          aria-label="Toggle theme"
+        >
+          <i v-if="theme === 'light'" class="fa-solid fa-moon"></i>
+          <i v-else class="fa-solid fa-sun"></i>
+        </button>
+      </li>
+    </ul>
+  </header>
+
+  <!-- Sidebar + Main Content -->
+  <div class="container-fluid main-content-wrapper">
+    <div class="row">
+      <!-- Sidebar Navigation -->
+      <nav class="col-md-2 d-none d-md-block sidebar pt-4 bg-light border-end">
+        <div class="position-sticky">
+          <ul class="nav flex-column">
+            <li class="nav-item">
+              <router-link
+                class="nav-link"
+                :class="{ active: isActiveRoute('/account') }"
+                to="/account"
+              >
+                <i class="fa-solid fa-gauge me-2"></i>
+                Dashboard
+              </router-link>
+            </li>
+            <li class="nav-item">
+              <router-link
+                class="nav-link"
+                :class="{ active: isActiveRoute('/account/profile') }"
+                to="/account/profile"
+              >
+                <i class="fa-solid fa-user me-2"></i>
+                Profile
+              </router-link>
+            </li>
+            <li class="nav-item">
+              <router-link
+                class="nav-link"
+                :class="{ active: isActiveRoute('/account/posts') }"
+                to="/account/posts"
+              >
+                <i class="fa-solid fa-newspaper me-2"></i>
+                Posts
+              </router-link>
+            </li>
+            <li class="nav-item">
+              <router-link
+                class="nav-link"
+                :class="{ active: isActiveRoute('/account/settings') }"
+                to="/account/settings"
+              >
+                <i class="fa-solid fa-gear me-2"></i>
+                Settings
+              </router-link>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Main Content Area -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-5">
+        <router-view />
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="blog-footer py-4 border-top">
+    <div class="container text-center">
+      <p class="mb-0">
+        Blog template built for
+        <a href="https://getbootstrap.com/">Bootstrap</a> &middot;
+        <a href="#">Back to top</a>
+      </p>
+    </div>
+  </footer>
+</div>

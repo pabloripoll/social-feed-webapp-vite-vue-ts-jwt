@@ -1,0 +1,23 @@
+html, body, #root {
+  height: 100%;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Fix Bootstrap dropdown stretching in navbars */
+.navbar .dropdown { position: relative !important; }
+.navbar .dropdown-menu {
+  position: absolute !important;
+  width: auto !important;
+  min-width: 10rem;
+  right: 0 !important;
+  left: auto !important;
+}
